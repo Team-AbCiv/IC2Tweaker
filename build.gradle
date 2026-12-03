@@ -11,20 +11,13 @@ buildscript {
 }
 apply plugin: 'net.minecraftforge.gradle.forge'
 
-version = main_version
+version = "1.0.0"
 group = "info.tritusk.modpack.toolkit"
-archivesBaseName = "ic2-tweaker"
-
-if (System.getenv("CI")) {
-    version += "+build.${System.getenv("GITHUB_RUN_NUMBER")}"
-} else {
-    version += "+build.private"
-}
+archivesBaseName = "IC2TweakerPlus"
 
 minecraft {
     version = "1.12.2-14.23.5.2836"
     runDir = "run"
-    
     mappings = "stable_39"
 }
 
@@ -51,6 +44,11 @@ dependencies {
         exclude group: 'com.google.code.gson'
     }
 
+    // IC2 Additions
+    compileOnly files('libs/ic2additions1.12.2-2.2.2.jar')
+    // CraftTweaker
+    compileOnly files('libs/CraftTweaker2-1.12-4.1.20.718.jar')
+
     implementation group: 'net.industrial-craft', name: 'industrialcraft-2', version: ic2_version
     // Not referred in code; it is here so that we have it while we launch the game in dev env.
     implementation group: 'mezz.jei', name: 'jei_1.12.2', version: jei_version
@@ -68,9 +66,9 @@ processResources {
 
     from(sourceSets.main.resources.srcDirs) {
         include 'mcmod.info'
-        expand 'version':project.version
+        expand 'version': project.version
     }
-        
+
     from(sourceSets.main.resources.srcDirs) {
         exclude 'mcmod.info'
     }
